@@ -1,0 +1,1 @@
+export async function onRequestGet({env}) { if(!env.DB)return Response.json({error:'پایگاه داده متصل نیست.'},{status:503}); const {results=[]}=await env.DB.prepare("SELECT id,title,summary,body,category,image_url,video_url,created_at FROM news WHERE status='published' ORDER BY id DESC").all(); return Response.json(results); }
