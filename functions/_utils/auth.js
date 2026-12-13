@@ -1,0 +1,7 @@
+const enc = new TextEncoder();
+function b64u(bytes) { return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function unb64u(s) { s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4)s+='='; return Uint8Array.from(atob(s),c=>c.charCodeAt(0)); }
+async function sign(value, secret) { const key=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']); return b64u(await crypto.subtle.sign('HMAC',key,enc.encode(value))); }
+export async function makeSession(secret) { const payload=b64u(enc.encode(JSON.stringify({exp:Date.now()+8*60*60*1000}))); return payload+'.'+await sign(payload,secret); }
+export async function isAdmin(request, env) { const cookie=request.headers.get('Cookie')||''; const m=cookie.match(/(?:^|; )sedaye_admin=([^;]+)/); if(!m||!env.AUTH_SECRET)return false; const [payload,sig]=m[1].split('.'); if(!payload||!sig)return false; const expected=await sign(payload,env.AUTH_SECRET); if(sig.length!==expected.length)return false; let diff=0; for(let i=0;i<sig.length;i++)diff|=sig.charCodeAt(i)^expected.charCodeAt(i); if(diff!==0)return false; try{return JSON.parse(new TextDecoder().decode(unb64u(payload))).exp>Date.now()}catch{return false} }
+export async function requireAdmin(request, env) { if(await isAdmin(request,env)) return null; return new Response(JSON.stringify({error:'اجازه دسترسی ندارید؛ دوباره وارد شوید.'}),{status:401,headers:{'Content-Type':'application/json; charset=utf-8'}}); }
