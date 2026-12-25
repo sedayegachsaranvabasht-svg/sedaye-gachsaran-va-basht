@@ -10,7 +10,7 @@ const esc = (value = "") =>
 const safeUrl = (value = "") => {
   try {
     const u = new URL(String(value));
-    return ["https:", "http:"].includes(u.protocol) ? u.href : "";
+    return u.protocol === "https:" ? u.href : "";
   } catch {
     return "";
   }
@@ -79,11 +79,11 @@ export async function onRequestGet({ request, env }) {
 <meta name="description" content="${summary}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${esc(canonical)}">
-<meta property="og:type" content="article">
+<meta property="og:type" content="article">\n<meta property="og:locale" content="fa_IR">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${title}">\n<meta name="twitter:description" content="${summary}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${summary}">
 <meta property="og:url" content="${esc(canonical)}">
-${image ? `<meta property="og:image" content="${esc(image)}">` : ""}
+${image ? `<meta property="og:image" content="${esc(image)}">\n<meta name="twitter:image" content="${esc(image)}">` : ""}
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>
 <link rel="stylesheet" href="/assets/style.css">
 </head>
@@ -96,7 +96,7 @@ ${image ? `<meta property="og:image" content="${esc(image)}">` : ""}
 </header>
 <main class="wrap">
 <article class="news-card" style="margin:24px 0">
-${image ? `<img src="${esc(image)}" alt="${title}" style="width:100%;border-radius:12px">` : ""}
+${image ? `<img src="${esc(image)}" alt="${title}" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:12px">` : ""}
 <div class="meta">${esc(item.category || "اخبار محلی")} · ${date}</div>
 <h1>${title}</h1>
 <p>${summary}</p>
