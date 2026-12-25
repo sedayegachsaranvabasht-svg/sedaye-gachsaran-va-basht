@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sedaye-gachsaran-va-basht.pages.dev/sitemap.xml
