@@ -1,0 +1,15 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/api/*
+  Cache-Control: no-store
+
+/api/admin/*
+  Cache-Control: private, no-store
+
+/admin/*
+  Cache-Control: private, no-store
