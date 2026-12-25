@@ -1,1 +1,8 @@
-const id=new URLSearchParams(location.search).get('id');fetch('/api/news').then(r=>r.json()).then(items=>{const n=items.find(x=>String(x.id)===id);if(!n)throw Error();document.getElementById('article').innerHTML=`${n.image_url?`<img src="${n.image_url}" alt="" style="width:100%;border-radius:12px">`:''}<div class="meta">${n.category||''} · ${n.created_at||''}</div><h1>${n.title}</h1><p>${n.summary||''}</p><p style="white-space:pre-wrap">${n.body||''}</p>${n.video_url?`<p><a href="${n.video_url}" target="_blank" rel="noopener">مشاهده ویدئو</a></p>`:''}`}).catch(()=>document.getElementById('article').textContent='خبر پیدا نشد یا هنوز منتشر نشده است.');
+// Legacy article pages are routed to the server-rendered, SEO-friendly endpoint.
+const id = new URLSearchParams(location.search).get('id');
+if (/^\d+$/.test(id || '')) {
+  location.replace('/article?id=' + encodeURIComponent(id));
+} else {
+  const article = document.getElementById('article');
+  if (article) article.textContent = 'خبر پیدا نشد یا شناسه خبر معتبر نیست.';
+}
