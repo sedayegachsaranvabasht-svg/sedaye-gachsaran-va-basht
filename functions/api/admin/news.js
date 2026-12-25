@@ -1,4 +1,92 @@
-import {requireAdmin} from '../../_utils/auth.js';
-export async function onRequestGet({request,env}) { const denied=await requireAdmin(request,env); if(denied)return denied; const {results=[]}=await env.DB.prepare('SELECT * FROM news ORDER BY id DESC').all(); return Response.json(results); }
-export async function onRequestPost({request,env}) { const denied=await requireAdmin(request,env); if(denied)return denied; let b;try{b=await request.json()}catch{return Response.json({error:'اطلاعات نامعتبر است.'},{status:400})} const title=String(b.title||'').trim(),body=String(b.body||'').trim(); if(!title||!body)return Response.json({error:'عنوان و متن خبر الزامی است.'},{status:400}); const vals=[title,String(b.summary||''),body,String(b.category||'گچساران'),String(b.image_url||''),String(b.video_url||''),b.status==='published'?'published':'draft']; if(b.id){await env.DB.prepare('UPDATE news SET title=?,summary=?,body=?,category=?,image_url=?,video_url=?,status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').bind(...vals,Number(b.id)).run()}else{await env.DB.prepare('INSERT INTO news(title,summary,body,category,image_url,video_url,status) VALUES(?,?,?,?,?,?,?)').bind(...vals).run()} return Response.json({ok:true}); }
-export async function onRequestDelete({request,env}) { const denied=await requireAdmin(request,env); if(denied)return denied; const id=Number(new URL(request.url).searchParams.get('id')); if(!Number.isInteger(id)||id<1)return Response.json({error:'شناسه نامعتبر است.'},{status:400}); await env.DB.prepare('DELETE FROM news WHERE id=?').bind(id).run(); return Response.json({ok:true}); }
+import { requireAdmin } from '../../_utils/auth.js';
+
+const jsonError = (message, status = 400) =>
+  Response.json({ error: message }, { status });
+
+const cleanText = (value, max) => String(value ?? '').trim().slice(0, max);
+
+const safeHttpsUrl = value => {
+  const raw = cleanText(value, 2048);
+  if (!raw) return '';
+  try {
+    const url = new URL(raw);
+    return url.protocol === 'https:' ? url.href : null;
+  } catch {
+    return null;
+  }
+};
+
+export async function onRequestGet({ request, env }) {
+  const denied = await requireAdmin(request, env);
+  if (denied) return denied;
+  if (!env.DB) return jsonError('پایگاه داده متصل نیست.', 503);
+  const { results = [] } = await env.DB.prepare(
+    'SELECT * FROM news ORDER BY id DESC'
+  ).all();
+  return Response.json(results, {
+    headers: { 'Cache-Control': 'private, no-store' }
+  });
+}
+
+export async function onRequestPost({ request, env }) {
+  const denied = await requireAdmin(request, env);
+  if (denied) return denied;
+  if (!env.DB) return jsonError('پایگاه داده متصل نیست.', 503);
+
+  let body;
+  try { body = await request.json(); } catch {
+    return jsonError('اطلاعات ارسالی معتبر نیست.');
+  }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return jsonError('ساختار اطلاعات ارسالی معتبر نیست.');
+  }
+
+  const title = cleanText(body.title, 220);
+  const summary = cleanText(body.summary, 600);
+  const articleBody = cleanText(body.body, 30000);
+  const category = cleanText(body.category || 'گچساران', 80);
+  const imageUrl = safeHttpsUrl(body.image_url);
+  const videoUrl = safeHttpsUrl(body.video_url);
+
+  if (!title || !articleBody) return jsonError('عنوان و متن خبر الزامی است.');
+  if (body.title?.length > 220 || body.summary?.length > 600 || body.body?.length > 30000) {
+    return jsonError('طول یکی از فیلدها بیش از حد مجاز است.');
+  }
+  if (imageUrl === null || videoUrl === null) {
+    return jsonError('نشانی عکس و ویدئو باید یک لینک معتبر HTTPS باشد.');
+  }
+
+  const status = body.status === 'published' ? 'published' : 'draft';
+  const values = [title, summary, articleBody, category, imageUrl, videoUrl, status];
+
+  if (body.id !== undefined && body.id !== '') {
+    const id = Number(body.id);
+    if (!Number.isSafeInteger(id) || id < 1) return jsonError('شناسه خبر نامعتبر است.');
+    const result = await env.DB.prepare(
+      'UPDATE news SET title=?, summary=?, body=?, category=?, image_url=?, video_url=?, status=?, updated_at=CURRENT_TIMESTAMP WHERE id=?'
+    ).bind(...values, id).run();
+    if (!result.meta?.changes) return jsonError('خبر موردنظر پیدا نشد.', 404);
+  } else {
+    await env.DB.prepare(
+      'INSERT INTO news(title, summary, body, category, image_url, video_url, status) VALUES(?,?,?,?,?,?,?)'
+    ).bind(...values).run();
+  }
+
+  return Response.json({ ok: true }, {
+    headers: { 'Cache-Control': 'private, no-store' }
+  });
+}
+
+export async function onRequestDelete({ request, env }) {
+  const denied = await requireAdmin(request, env);
+  if (denied) return denied;
+  if (!env.DB) return jsonError('پایگاه داده متصل نیست.', 503);
+
+  const id = Number(new URL(request.url).searchParams.get('id'));
+  if (!Number.isSafeInteger(id) || id < 1) return jsonError('شناسه نامعتبر است.');
+  const result = await env.DB.prepare('DELETE FROM news WHERE id=?').bind(id).run();
+  if (!result.meta?.changes) return jsonError('خبر موردنظر پیدا نشد.', 404);
+  return Response.json({ ok: true }, {
+    headers: { 'Cache-Control': 'private, no-store' }
+  });
+}
