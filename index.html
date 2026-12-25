@@ -1,13 +1,22 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta name="google-site-verification" content="2IERWwdOnSHCKtNDPa6UBbUrTP17R0YscSCgMcWfaEo" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="صدای گچساران و باشت؛ تازه‌ترین خبرها، اطلاعیه‌ها و رویدادهای گچساران، باشت و استان کهگیلویه و بویراحمد.">
+  <meta name="google-site-verification" content="2IERWwdOnSHCKtNDPa6UBbUrTP17R0YscSCgMcWfaEo">
+  <meta name="description" content="صدای گچساران و باشت؛ تازه‌ترین خبرها، گزارش‌ها، اطلاعیه‌ها و رویدادهای گچساران، باشت و استان کهگیلویه و بویراحمد.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#123d35">
+  <link rel="canonical" href="https://sedaye-gachsaran-va-basht.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="صدای گچساران و باشت">
+  <meta property="og:title" content="صدای گچساران و باشت | پایگاه خبری منطقه">
+  <meta property="og:description" content="تازه‌ترین خبرها و رویدادهای گچساران، باشت و استان کهگیلویه و بویراحمد.">
+  <meta property="og:url" content="https://sedaye-gachsaran-va-basht.pages.dev/">
+  <meta name="twitter:card" content="summary">
   <title>صدای گچساران و باشت | پایگاه خبری منطقه</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="/assets/style.css">
   <style>
     .brand{font-size:18px}.brand small{font-weight:400}.hero{position:relative;overflow:hidden}.hero .btn{margin-top:10px}
     .section{padding:12px 0 24px}.send-section h2{margin-top:0}.send-section button{justify-self:start}
@@ -15,20 +24,21 @@
     .site-header nav a:hover,footer a:hover{text-decoration:underline}.quick-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
     .quick-links a{color:#fff;text-decoration:none;border:1px solid #ffffff66;border-radius:9px;padding:6px 12px;font-size:14px}
     footer a{color:#fff;margin-inline-start:12px}
+    .honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
   </style>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="/">
       <span class="brand-mark">ص</span>
       <span>صدای گچساران و باشت<small>Sedaye.Gachsaran.Va.Basht</small></span>
     </a>
     <nav aria-label="منوی اصلی">
       <a href="#news">تازه‌ترین خبرها</a>
       <a href="#send">ارسال سوژه</a>
-      <a href="about.html">درباره ما</a>
-      <a href="contact.html">ارتباط با ما</a>
+      <a href="/about.html">درباره ما</a>
+      <a href="/contact.html">ارتباط با ما</a>
     </nav>
   </div>
 </header>
@@ -36,14 +46,13 @@
   <section class="hero">
     <span class="eyebrow">رسانه‌ای برای مردم منطقه</span>
     <h1>صدای گچساران و باشت</h1>
-    <p>خبرها، رویدادها، اطلاعیه‌ها و مطالبات عمومی گچساران، باشت و استان کهگیلویه و بویراحمد را دنبال کنید. صدای شما، روایت دقیق‌تر از منطقه.</p>
+    <p>خبرها، رویدادها، اطلاعیه‌ها و مطالب عمومی گچساران، باشت و استان کهگیلویه و بویراحمد را دنبال کنید. صدای شما، روایت دقیق‌تر از منطقه.</p>
     <a class="btn" href="#news">مشاهده آخرین خبرها</a>
     <div class="quick-links">
       <a href="#send">ارسال خبر و سوژه مردمی</a>
-      <a href="https://instagram.com/sedaye.gachsaran.va.basht" target="_blank" rel="noopener">صفحه اینستاگرام</a>
+      <a href="https://instagram.com/sedaye.gachsaran.va.basht" target="_blank" rel="noopener noreferrer">صفحه اینستاگرام</a>
     </div>
   </section>
-
   <section class="section" id="news">
     <div class="section-head">
       <div><span class="eyebrow">از گچساران، باشت و اطراف</span><h2>آخرین خبرها</h2></div>
@@ -53,7 +62,6 @@
       <p class="empty-note">در حال دریافت تازه‌ترین خبرها...</p>
     </div>
   </section>
-
   <section class="send-section" id="send">
     <h2>خبر یا سوژه‌ای دارید؟</h2>
     <p>اگر از رویداد، مشکل، موفقیت یا موضوعی مهم در منطقه اطلاع دارید، برای تحریریه بفرستید. مطالب پس از بررسی منتشر می‌شوند.</p>
@@ -62,6 +70,7 @@
       <label>محل یا منطقه<input name="area" maxlength="120" placeholder="مثلاً گچساران، باشت یا یکی از روستاها"></label>
       <label>شرح سوژه<textarea name="message" rows="5" maxlength="10000" required placeholder="جزئیات و اطلاعات سوژه را بنویسید..."></textarea></label>
       <label>شماره تماس (اختیاری)<input name="phone" type="tel" maxlength="40" placeholder="برای هماهنگی با تحریریه"></label>
+      <label class="honeypot" aria-hidden="true">این قسمت را خالی بگذارید<input name="website" tabindex="-1" autocomplete="off"></label>
       <button class="btn" type="submit">ارسال برای تحریریه</button>
       <p id="form-status" role="status" aria-live="polite"></p>
     </form>
@@ -76,10 +85,10 @@
     <strong>صدای گچساران و باشت</strong>
     <span> | Sedaye.Gachsaran.Va.Basht</span>
     <p>رسانه‌ای برای آگاهی، پیگیری و بازتاب رویدادهای منطقه</p>
-    <a href="about.html">درباره ما</a><a href="contact.html">تماس با ما</a><a href="privacy.html">حریم خصوصی</a><a href="/admin/">ورود مدیر</a>
+    <a href="/about.html">درباره ما</a><a href="/contact.html">تماس با ما</a><a href="/privacy.html">حریم خصوصی</a><a href="/admin/">ورود مدیر</a>
     <small>© تمامی حقوق برای صدای گچساران و باشت محفوظ است.</small>
   </div>
 </footer>
-<script src="assets/app.js" defer></script>
+<script src="/assets/app.js" defer></script>
 </body>
 </html>
